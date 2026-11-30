@@ -1,123 +1,174 @@
 <!doctype html>
-<html lang="pt-BR">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProJeFlix</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-
-<body>
-  <header class="cabecalho">
-    <div>
-      <h1 class="cabecalho__titulo"><span id="nome-do-sistema">—</span></h1>
-      <p class="cabecalho__subtitulo"><span id="versao">—</span> · <span id="data-de-hoje">—</span></p>
-    </div>
-  </header>
-  <main>
-    <form class="formulario" id="formulario">
-      <div class="campo">
-        <label class="campo__rotulo" for="titulo">Título</label>
-        <input class="campo__entrada" id="titulo" type="text" autocomplete="off" />
+<html lang="pt-BR" data-tema="escuro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineFlow</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div>
+        <h1 class="cabecalho__titulo"><span id="nome-do-sistema">—</span></h1>
+        <p class="cabecalho__subtitulo">
+          <span id="data-de-hoje">—</span>
+        </p>
       </div>
-      <div class="campo">
-        <label class="campo__rotulo" for="prioridade">Prioridade</label>
-        <select class="campo__selecao" id="prioridade">
-          <option value="baixa">Baixa</option>
-          <option value="media" selected>Média</option>
-          <option value="alta">Alta</option>
-        </select>
+      <div class="cabecalho__acoes">
+        <span id="usuario-nome" class="cabecalho__usuario"></span>
+        <button id="botao-tema" class="botao botao--pequeno" type="button">Tema claro</button>
+        <button id="botao-sair" class="botao botao--pequeno" type="button" hidden>Sair</button>
       </div>
-      <button class="botao botao--primario" type="submit">Cadastrar</button>
-    </form>
-    <p class="campo__erro" id="erro" role="alert"></p>
-    <div class="cabecalho__acoes">
-      <span id="usuario-nome"></span>
-      <button id="botao-sair" class="botao botao--pequeno" type="button">Sair</button>
-    </div>
+    </header>
+
+    <!-- Tela de entrada (Login / Cadastro) -->
     <section id="tela-entrada" class="entrada">
+      <p class="entrada__chamada">A sua lista de filmes: o que você quer ver, o que está vendo e o que achou.</p>
+
       <form class="formulario" id="form-entrar">
         <h2>Entrar</h2>
         <div class="campo">
           <label class="campo__rotulo" for="entrar-email">E-mail</label>
-          <input class="campo__entrada" id="entrar-email" type="email" />
+          <input class="campo__entrada" id="entrar-email" type="email" autocomplete="username" />
         </div>
         <div class="campo">
           <label class="campo__rotulo" for="entrar-senha">Senha</label>
-          <input class="campo__entrada" id="entrar-senha" type="password" />
+          <input class="campo__entrada" id="entrar-senha" type="password" autocomplete="current-password" />
         </div>
         <button class="botao botao--primario" type="submit">Entrar</button>
       </form>
+
       <form class="formulario" id="form-criar" hidden>
-        7
         <h2>Criar conta</h2>
         <div class="campo">
           <label class="campo__rotulo" for="criar-nome">Nome</label>
-          <input class="campo__entrada" id="criar-nome" type="text" />
+          <input class="campo__entrada" id="criar-nome" type="text" autocomplete="name" />
         </div>
         <div class="campo">
           <label class="campo__rotulo" for="criar-email">E-mail</label>
-          <input class="campo__entrada" id="criar-email" type="email" />
+          <input class="campo__entrada" id="criar-email" type="email" autocomplete="username" />
         </div>
         <div class="campo">
           <label class="campo__rotulo" for="criar-senha">Senha (6 caracteres ou mais)</label>
-          <input class="campo__entrada" id="criar-senha" type="password" />
+          <input class="campo__entrada" id="criar-senha" type="password" autocomplete="new-password" />
         </div>
         <button class="botao botao--primario" type="submit">Criar conta</button>
       </form>
-      <button class="botao botao--pequeno" id="alternar-entrada" type="button">
-        Ainda não tenho conta
-      </button>
+
+      <button class="botao botao--pequeno" id="alternar-entrada" type="button">Ainda não tenho conta</button>
       <p class="campo__erro" id="erro-entrada" role="alert"></p>
     </section>
-    <!-- todo o resto da página (painel, formulário e lista) fica aqui dentro -->
-    <main id="tela-app" hidden>
-      ...
-    </main>
-    <p id="aviso-urgente" class="aviso aviso--oculto">
-      Atenção: há tarefas de prioridade alta ainda pendentes.
-    </p>
-    <ul class="estatisticas">
-      <li class="estatistica">
-        <span class="estatistica__numero" id="total">0</span>
-        <span class="estatistica__rotulo">Total</span>
-      </li>
-      <li class="estatistica">
-        <span class="estatistica__numero" id="pendentes">0</span>
-        <span class="estatistica__rotulo">Pendentes</span>
-      </li>
-      <li class="estatistica">
-        <span class="estatistica__numero" id="em-andamento">0</span>
-        <span class="estatistica__rotulo">Em andamento</span>
-      </li>
-      <li class="estatistica">
-        <span class="estatistica__numero" id="concluidas">0</span>
-        <span class="estatistica__rotulo">Concluídas</span>
-      </li>
-    </ul>
-    <div class="filtros">
-      <div class="filtros__grupo" id="filtros-status">
-        <button class="filtro filtro--ativo" type="button" data-status="todos">Todas</button>
-        <button class="filtro" type="button" data-status="pendente">Pendentes</button>
-        <button class="filtro" type="button" data-status="em_andamento">Em andamento</button>
-        <button class="filtro" type="button" data-status="concluida">Concluídas</button>
+
+    <!-- O sistema principal -->
+    <main id="tela-app" class="app" hidden>
+      <p id="aviso-urgente" class="aviso aviso--oculto"></p>
+
+      <ul class="estatisticas">
+        <li class="estatistica">
+          <span class="estatistica__numero" id="total">0</span>
+          <span class="estatistica__rotulo">Na lista</span>
+        </li>
+        <li class="estatistica estatistica--quero_ver">
+          <span class="estatistica__numero" id="quero-ver">0</span>
+          <span class="estatistica__rotulo">Quero ver</span>
+        </li>
+        <li class="estatistica estatistica--assistindo">
+          <span class="estatistica__numero" id="assistindo">0</span>
+          <span class="estatistica__rotulo">Assistindo</span>
+        </li>
+        <li class="estatistica estatistica--assistido">
+          <span class="estatistica__numero" id="assistidos">0</span>
+          <span class="estatistica__rotulo">Assistidos</span>
+        </li>
+        <li class="estatistica">
+          <span class="estatistica__numero" id="horas-assistidas">0h</span>
+          <span class="estatistica__rotulo">De filme visto</span>
+        </li>
+        <li class="estatistica">
+          <span class="estatistica__numero" id="nota-media">—</span>
+          <span class="estatistica__rotulo">Nota média</span>
+        </li>
+      </ul>
+
+      <div class="app__colunas">
+        <aside class="app__lateral">
+          <form class="formulario formulario--filme" id="formulario">
+            <h2 id="titulo-formulario">Adicionar filme</h2>
+            <div class="campo">
+              <label class="campo__rotulo" for="titulo">Título do filme</label>
+              <input class="campo__entrada" id="titulo" type="text" autocomplete="off" maxlength="150" />
+            </div>
+            <div class="campo">
+              <label class="campo__rotulo" for="diretor">Direção</label>
+              <input class="campo__entrada" id="diretor" type="text" autocomplete="off" maxlength="100" />
+            </div>
+            <div class="campo-linha">
+              <div class="campo">
+                <label class="campo__rotulo" for="ano">Ano</label>
+                <input class="campo__entrada" id="ano" type="number" min="1888" max="2100" />
+              </div>
+              <div class="campo">
+                <label class="campo__rotulo" for="duracao">Duração (min)</label>
+                <input class="campo__entrada" id="duracao" type="number" min="1" max="999" />
+              </div>
+            </div>
+            <div class="campo-linha">
+              <div class="campo">
+                <label class="campo__rotulo" for="interesse">Interesse</label>
+                <select class="campo__selecao" id="interesse">
+                  <option value="baixo">Casual</option>
+                  <option value="medio" selected>Recomendado</option>
+                  <option value="alto">Imperdível</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label class="campo__rotulo" for="assistir-ate">Assistir até</label>
+                <input class="campo__entrada" id="assistir-ate" type="date" />
+              </div>
+            </div>
+            <div class="campo">
+              <label class="campo__rotulo" for="generos">Gêneros (separe por vírgula)</label>
+              <input class="campo__entrada" id="generos" type="text" autocomplete="off" list="lista-generos" />
+              <datalist id="lista-generos"></datalist>
+            </div>
+            <div class="campo">
+              <label class="campo__rotulo" for="sinopse">Sinopse</label>
+              <textarea class="campo__entrada campo__texto" id="sinopse" rows="3" maxlength="2000"></textarea>
+            </div>
+            <div class="formulario__botoes">
+              <button class="botao botao--primario" id="botao-salvar" type="submit">Adicionar filme</button>
+              <button class="botao" id="botao-cancelar" type="button" hidden>Cancelar edição</button>
+            </div>
+            <p class="campo__erro" id="erro" role="alert"></p>
+          </form>
+
+          <section class="painel-generos">
+            <h2>Seus gêneros</h2>
+            <ul class="barras" id="barras-generos"></ul>
+          </section>
+        </aside>
+
+        <section class="app__principal">
+          <div class="filtros">
+            <div class="filtros__grupo" id="filtros-status">
+              <button class="filtro filtro--ativo" type="button" data-status="todos">Todos</button>
+              <button class="filtro" type="button" data-status="quero_ver">Quero ver</button>
+              <button class="filtro" type="button" data-status="assistindo">Assistindo</button>
+              <button class="filtro" type="button" data-status="assistido">Assistidos</button>
+            </div>
+            <input class="busca" id="busca" type="search" placeholder="Pesquisar por título, direção ou gênero..." />
+          </div>
+          <div class="filtros__extras">
+            <button class="filtro filtro--genero" id="filtro-genero" type="button" hidden></button>
+            <button class="botao botao--pequeno" id="botao-exportar" type="button">Exportar CSV</button>
+          </div>
+
+          <ul class="lista" id="lista"></ul>
+          <p class="vazio" id="vazio" hidden>Nenhum filme encontrado.</p>
+        </section>
       </div>
-      <input class="busca" id="busca" type="search" placeholder="Pesquisar por título..." />
-    </div>
-    <ul class="lista" id="lista"></ul>
-    <p class="vazio" id="vazio" hidden>Nenhuma tarefa encontrada.</p>
+    </main>
 
-    <ul class="estatisticas">
-      <li class="estatistica"><span class="estatistica__numero" id="total">0</span><span
-          class="estatistica__rotulo">Total</span></li>
-      <li class="estatistica"><span class="estatistica__numero" id="pendentes">0</span><span
-          class="estatistica__rotulo">Pendentes</span></li>
-    </ul>
-    <p class="aviso" id="comece-por" hidden></p>
-    <ul class="lista" id="lista"></ul>
-  </main>
-  <script type="module" src="./src/main.ts"></script>
-</body>
-
+    <script type="module" src="./src/main.ts"></script>
+  </body>
 </html>
